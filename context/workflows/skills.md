@@ -9,6 +9,14 @@
 | Skill | Пример задачи |
 |---|---|
 | [$portal-context](../../.agents/skills/portal-context/SKILL.md) | Зафиксируй решения и найди противоречия |
+| [$idea-submit](../../.agents/skills/idea-submit/SKILL.md) | Предложи идеи для портала, курса, урока или блока и запиши их в очередь без реализации |
+| [$idea-review](../../.agents/skills/idea-review/SKILL.md) | Собери и сравни предложения из очереди, подготовь выбор автора для портала или конкретного курса, урока, блока |
+| [$idea-decide](../../.agents/skills/idea-decide/SKILL.md) | Запиши явное решение автора по ID предложения, отложи, отклони или отметь проверенную реализацию |
+| [$research-feedback](../../.agents/skills/research-feedback/SKILL.md) | Сохранить обезличенное замечание |
+| [$research-process](../../.agents/skills/research-process/SKILL.md) | Разобрать очередь обратной связи |
+| [$research-experiment](../../.agents/skills/research-experiment/SKILL.md) | Подготовить эксперимент |
+| [$research-consolidate](../../.agents/skills/research-consolidate/SKILL.md) | Перенести проверенный вывод |
+| [$research-cleanup](../../.agents/skills/research-cleanup/SKILL.md) | Убрать обработанные замечания |
 | [$course-research](../../.agents/skills/course-research/SKILL.md) | Исследуй тему и выбери формат |
 | [$lesson-sketch](../../.agents/skills/lesson-sketch/SKILL.md) | Быстро проверь идею курса или урока на одном примере с простой схемой |
 | [$portal-outreach](../../.agents/skills/portal-outreach/SKILL.md) | Подготовь Telegram и Stories по одному заданию |

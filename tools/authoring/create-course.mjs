@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { read, json, slug, title, coursePath, nav, sections, pilot, save } from './common.mjs';
+import { read, json, slug, title, coursePath, nav, sections, pilot, save, append } from './common.mjs';
 import { addRow } from './catalog.mjs';
 
 export function createCourse(root, id, groupPath, name) {
@@ -29,6 +29,14 @@ export function createCourse(root, id, groupPath, name) {
     lines.push('- [' + label + '](' + dir + '/README.md)');
     save(join(folder, dir, 'README.md'), '# ' + label + '\n\n' + nav(4) +
       ' / [' + name + '](../README.md)\n', true);
+  }
+  const research = join(folder, 'research');
+  const home = nav(4) + ' / [Курс](../README.md)';
+  append(join(research, 'README.md'), '\n[Продолжить пилот](progress.md) · [Отзывы](feedback/README.md) · [Эксперименты](experiments/README.md) · [Выводы](findings/README.md)\n\n[Общие правила](../../../research/README.md)');
+  save(join(research,'progress.md'), '# Прохождение пилота\n\n' + home + ' / [Исследования](README.md)\n\nПилот не начат.', true);
+  for (const [dir,label] of Object.entries({feedback:'Отзывы',experiments:'Эксперименты',findings:'Выводы'})) {
+    save(join(research,dir,'README.md'), '# ' + label + '\n\n' + nav(5) +
+      ' / [Исследования](../README.md)\n\n[Порядок обработки](../../../../workflows/review.md)', true);
   }
   save(join(folder, 'README.md'), lines.join('\n'), true);
   save(join(folder, 'review.json'), {schemaVersion:1, course:{revision:1, stage:'wip'}, lessons:{}}, true);

@@ -6,7 +6,7 @@
 
 [Локальный стенд Docker Compose](infra/README.md) · [CI и доставка](context/workflows/ci.md)
 
-[Каталог Skills](context/workflows/skills.md) · [Codex, Claude Code, Qwen Code и параллельная работа](context/workflows/delegation.md)
+[Идеи на рассмотрение](context/ideas/README.md) · [Каталог Skills](context/workflows/skills.md) · [Codex, Claude Code, Qwen Code и параллельная работа](context/workflows/delegation.md)
 
 ## Проверка проекта
 
@@ -28,6 +28,8 @@
 <!-- courses:end -->
 
 ## Как продолжить с AI-ассистентом
+
+[Исследования](context/research/README.md) · [Прогресс авторского пилота](PROGRESS.md) · [Очередь наблюдений](context/workflows/review.md)
 
 Открой папку с [AGENTS.md](AGENTS.md). Скажи «Продолжаем» для [текущего курса](PROGRESS.md) или назови другой курс. Например, «Открой Знакомство с ИИ и проведи первое занятие для ребёнка».
 

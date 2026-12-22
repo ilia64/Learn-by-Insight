@@ -8,7 +8,7 @@ const dirs = path => readdirSync(path, {withFileTypes:true}).filter(e => e.isDir
 const coursePath = (root, id) => join(root, 'context/courses', id);
 const chapters = 'lessons-wip';
 const sections = {
-  planning:'Программа', knowledge:'Источники и термины', practice:'Практика и ключи',
+  research:'Исследования курса', planning:'Программа', knowledge:'Источники и термины', practice:'Практика и ключи',
   lessons:'Основной маршрут', [chapters]:'Главы в разработке'
 };
 const pilot = root => json(join(root, 'context/workflows/pilot.json'));

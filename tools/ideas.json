@@ -1,0 +1,15 @@
+{
+  "source": "context/courses/ai-internals/lessons-wip/attention/softmax.md",
+  "tasks": [
+    {
+      "id": "teaching",
+      "skill": "idea-submit",
+      "brief": "Предложи два разных способа проверить понимание Softmax без подсказки. Укажи ограничения."
+    },
+    {
+      "id": "accessibility",
+      "skill": "idea-submit",
+      "brief": "Предложи два улучшения для чтения на телефоне и без визуального восприятия формул. Укажи цену каждого изменения."
+    }
+  ]
+}

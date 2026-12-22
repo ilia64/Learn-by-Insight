@@ -28,6 +28,7 @@ function collect() {
   const ignoredInIndex = split(git('ls-files','-z','--cached','--ignored','--exclude-standard'));
   assert(!ignoredInIndex.length, 'Ignored files in index: ' + ignoredInIndex.join(', '));
   for (const file of files) {
+    assert(!/^context\/(?:courses\/[^/]+\/)?research\/(?:private|raw)\//i.test(file), file);
     assert(!/^(preview\/|work-packets\/|\.local\/|context\/courses\/[^/]+\/(PROGRESS\.md$|feedback\/)|compose\.override\.yaml$)/i.test(file), file);
     assert(!/(^|\/)(\.env(?!\.example$)(\.|$)|[^/]*\.(pem|key|pfx|sqlite|zip)$)/i.test(file),file);
   }
@@ -66,6 +67,7 @@ function check(files) {
       const target = path ? relative(snapshot, resolve(snapshot, dirname(file), path)).split(sep).join('/') : file;
       assert(files.has(target), file + ' -> ' + url);
       if (/^context\/courses\/[^/]+\/lessons\//.test(file)) {
+        assert(!target.includes('/research/'), 'Research linked from a lesson: ' + file);
         assert(!target.includes('/lessons-wip/'), 'Draft linked from main lessons: ' + file);
       }
       if (anchor) {
@@ -82,6 +84,7 @@ function check(files) {
     assert(files.has(source), 'Missing Docker mount: ' + source);
   }
   run(process.execPath,['tools/lesson-index.mjs'],snapshot);
+  run(process.execPath,['tools/ideas.mjs','check'],snapshot);
   run(process.execPath,['infra/check-content.mjs'],snapshot);
   run(process.execPath,['tools/catalog.mjs'],snapshot);
   console.log((staged ? 'Index' : 'Working tree') + ': ' + files.size + ' files, ' + links + ' links, ' + skills + ' skills');

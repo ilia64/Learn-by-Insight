@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkResearch } from '../feedback.mjs';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { read, json, coursePath, sections, chapters, dirs, slug, pilot } from './common.mjs';
@@ -23,6 +24,7 @@ export function checkAuthoring(root) {
     for (const key of [...Object.keys(sections).map(dir => dir + '/README.md'), 'review.json']) {
       assert(existsSync(join(base, key)) && home.includes('](' + key + ')'), 'Missing course section: ' + id + '/' + key);
     }
+    checkResearch(root, id);
     const seen = new Set(), active = new Map(), pending = new Set();
     const revisions = record.revisions ?? {};
 

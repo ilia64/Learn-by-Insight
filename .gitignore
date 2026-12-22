@@ -2,6 +2,11 @@
 /preview/
 /work-packets/
 /.local/
+# Legacy personal records. Only anonymized research belongs in Git.
+/context/research/private/
+/context/research/raw/
+/context/courses/*/research/private/
+/context/courses/*/research/raw/
 /context/courses/*/PROGRESS.md
 /context/courses/*/feedback/
 /compose.override.yaml
