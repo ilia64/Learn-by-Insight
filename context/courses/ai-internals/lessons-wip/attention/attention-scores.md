@@ -1,4 +1,4 @@
-# 7.6. Почему для двух токенов четыре оценки?
+# Оценки внимания и произведение QKᵀ
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -36,4 +36,4 @@
 
 ---
 
-[← 7.5. Проекции QKV](qkv-projections.md) · [Оглавление](README.md) · [7.7. Матрица внимания →](attention-matrix.md)
+[← 7.5. Проекции Q, K и V](qkv-projections.md) · [Оглавление](README.md) · [7.7. Матрица внимания →](attention-matrix.md)

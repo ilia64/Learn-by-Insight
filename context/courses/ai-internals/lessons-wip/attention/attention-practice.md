@@ -1,4 +1,4 @@
-# 7.15. Как проверить чужую реализацию Attention?
+# Проверка расчётов Attention
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -39,4 +39,4 @@
 
 ---
 
-[← 7.14. Симулятор](attention-playground.md) · [Оглавление](README.md)
+[← 7.14. Симулятор Attention](attention-playground.md) · [Оглавление](README.md)

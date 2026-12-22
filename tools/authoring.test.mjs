@@ -51,6 +51,7 @@ test('Shared scaffold registers course, chapter, lesson and WIP indexes', t => {
 test('Reject conflicting names, path traversal and missing standard directories', t => {
   const {root, read} = fixture(t);
   const old = read(file);
+  assert.throws(() => createLesson(root, 'demo', 'start', 'other', 'Почему?'), /lesson topic/);
   assert.throws(() => createCourse(root, 'demo', 'sample/one', 'Other'), /Existing/);
   assert.throws(() => createLesson(root, 'demo', 'extra', 'first', 'Other'), /Existing/);
   assert.throws(() => createLesson(root, 'demo', '../outside', 'other', 'Other'), /kebab/);
@@ -96,7 +97,7 @@ test('Main path requires both decisions. Stale approval and unlisted lessons fai
   renameSync(join(root, chapter, 'first.md'), join(root, base, 'lessons/first.md'));
   rmSync(join(root, chapter), {recursive:true});
   put(base + 'lessons-wip/README.md', 'Нет черновиков');
-  put(base + 'lessons/README.md', '[Урок](first.md)');
+  put(base + 'lessons/README.md', '| [1. Первый урок](first.md) |');
   assert.throws(() => checkAuthoring(root), /Course awaiting/);
   const route = ['first'];
   const plan = courseDigest(join(root,base),route);

@@ -25,7 +25,7 @@ const fmt = x => x === -Infinity ? '−∞' : String(Number(x.toFixed(3)));
 const vec = row => '('+row.map(fmt).join('; ')+')';
 function setup() {
   const n = val('step');
-  document.querySelector('h1').textContent = n===10 ? 'Что меняет порядок?' : 'Что получит «мышь»?';
+  document.querySelector('h1').textContent = 'Attention · ' + steps[n-1][0];
   get('prompt').textContent = steps[n-1][1];
   get('help').textContent = steps[n-1][2];
   const controls = [];

@@ -1,4 +1,4 @@
-# 4. Что теряется, когда забываешь ReLU?
+# Искусственный нейрон и функция ReLU
 
 [Home](../../../../README.md) / [AI Context](../../../INDEX.md) / [AI на пальцах](../README.md) / [Оглавление уроков](README.md)
 
@@ -41,4 +41,4 @@ float Discomfort = TooHot + TooCold;
 
 ---
 
-[← 3. Векторы](embedding.md) · [Оглавление](README.md) · [5. Параметры →](weights.md)
+[← 3. Векторы и эмбеддинги токенов](embedding.md) · [Оглавление](README.md) · [5. Веса и смещения нейрона →](weights.md)

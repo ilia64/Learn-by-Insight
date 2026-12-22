@@ -1,4 +1,4 @@
-# 7.5. Откуда берутся Q, K и V?
+# Проекции Q, K и V
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -37,4 +37,4 @@
 
 ---
 
-[← 7.4. Value](value.md) · [Оглавление](README.md) · [7.6. Оценки →](attention-scores.md)
+[← 7.4. Векторы значений (Value)](value.md) · [Оглавление](README.md) · [7.6. Оценки внимания и произведение QKᵀ →](attention-scores.md)

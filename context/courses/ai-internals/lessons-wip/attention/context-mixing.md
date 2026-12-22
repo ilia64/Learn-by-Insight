@@ -1,4 +1,4 @@
-# 7.1. Как «мышь» получает контекст?
+# Смешивание векторов в Attention
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -44,4 +44,4 @@
 
 ---
 
-[← 6. Слои](../../lessons/layers.md) · [Оглавление](README.md) · [7.2. Softmax →](softmax.md)
+[← 6. Полносвязные слои и число параметров](../../lessons/layers.md) · [Оглавление](README.md) · [7.2. Функция Softmax и доли внимания →](softmax.md)

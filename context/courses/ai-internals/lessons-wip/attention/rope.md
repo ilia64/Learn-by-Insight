@@ -1,4 +1,4 @@
-# 7.11. Как поворот кодирует расстояние?
+# Поворотное позиционное кодирование (RoPE)
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -39,4 +39,4 @@ Rotary Position Embedding (RoPE) поворачивает пары коорди�
 
 ---
 
-[← 7.10. Порядок](positional-encoding.md) · [Оглавление](README.md) · [7.12. Несколько голов →](multi-head-attention.md)
+[← 7.10. Позиционное кодирование](positional-encoding.md) · [Оглавление](README.md) · [7.12. Многоголовое внимание →](multi-head-attention.md)

@@ -1,4 +1,4 @@
-# 7.2. Кто двигает ползунок Lerp?
+# Функция Softmax и доли внимания
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -46,4 +46,4 @@
 
 ---
 
-[← 7.1. Смешивание](context-mixing.md) · [Оглавление](README.md) · [7.3. Query и Key →](query-key.md)
+[← 7.1. Смешивание векторов в Attention](context-mixing.md) · [Оглавление](README.md) · [7.3. Запросы и ключи (Query и Key) →](query-key.md)

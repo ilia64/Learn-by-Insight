@@ -1,4 +1,4 @@
-# 7.14. Сможешь собрать внимание по шагам?
+# Симулятор Attention
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -37,4 +37,4 @@ Q = (1, 0) → сравнения (1.56, 0) → делим на √2
 
 ---
 
-[← 7.13. Выходная проекция](output-projection.md) · [Оглавление](README.md) · [7.15. Итоговая практика →](attention-practice.md)
+[← 7.13. Выходная проекция](output-projection.md) · [Оглавление](README.md) · [7.15. Проверка расчётов Attention →](attention-practice.md)

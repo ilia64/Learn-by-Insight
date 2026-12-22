@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { existsSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { lessonTitle } from '../lesson-title.mjs';
 import { read, json, slug, title, coursePath, nav, chapters, dirs, save, append } from './common.mjs';
 
 export function createLesson(root, course, chapter, id, name, revise = false) {
   for (const key of [course, id]) slug(key);
   assert.match(chapter, /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/, 'Expected a kebab-case chapter ID');
   if (/^[a-z][a-z0-9-]*$/.test(chapter)) slug(chapter);
-  name = title(name);
+  name = lessonTitle('# ' + title(name), id);
   const base = coursePath(root, course);
   const reviewFile = join(base, 'review.json');
   const review = json(reviewFile);
@@ -51,6 +52,7 @@ export function createLesson(root, course, chapter, id, name, revise = false) {
   assert(last >= 0 && existsSync(keys), 'Missing chapter table or keys');
   lines.splice(last + 1, 0, '| [' + name + '](' + filename + ') | Уточнить |');
   const source = previous ? read(join(base, 'lessons', filename))
+    .replace(/^# .+$/m, () => '# ' + name)
     .replace(/^\[Home\].*$/m, head + ' / [Оглавление](README.md)')
     .replace(/^.*\[Оглавление\]\(README\.md\).*$/gm, line => line.startsWith('[Home]') ? line : '[Оглавление](README.md)')
     .replace(/\]\((?!https?:|#|README\.md)([^)]+)\)/g, (link, href, offset, text) =>

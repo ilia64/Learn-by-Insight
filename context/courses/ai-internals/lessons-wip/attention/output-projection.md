@@ -1,4 +1,4 @@
-# 7.13. Что делает выходная проекция?
+# Выходная проекция
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -34,4 +34,4 @@
 
 ---
 
-[← 7.12. Несколько голов](multi-head-attention.md) · [Оглавление](README.md) · [7.14. Симулятор →](attention-playground.md)
+[← 7.12. Многоголовое внимание](multi-head-attention.md) · [Оглавление](README.md) · [7.14. Симулятор Attention →](attention-playground.md)

@@ -25,7 +25,7 @@ function fixture(t) {
     put(folder + 'README.md', '[Start](' + lessons[0] + '.md)\n' +
       lessons.map(id => '| [' + id + '](' + id + '.md) |').join('\n'));
     for (const id of lessons) {
-      put(folder + id + '.md', '[Index](README.md)\n<a id="intro"></a>');
+      put(folder + id + '.md', '# ' + id + '\n[Index](README.md)\n<a id="intro"></a>');
       put(content + id + '/lesson.json', {schemaVersion:1, id, revision:1, status:'preview',
         sourceLocale:'en', blocks:['intro'], sourceFile:id + '.md'});
     }
@@ -65,4 +65,17 @@ test('A forward arrow must follow the manifest even when the wrong file exists',
   const {root,main,put} = fixture(t);
   put(main + 'one.md', '[Index](README.md) [Next →](one.md)');
   assert.throws(() => checkLessonIndexes(root), /Wrong neighbour/);
+});
+
+test('Lesson topics match the index and keep questions in the body', t => {
+  const {root, main, put} = fixture(t);
+  const write = title => put(main + 'one.md', '# ' + title + '\n[Index](README.md)\nWhat changed?');
+  write('one');
+  checkLessonIndexes(root);
+  for (const title of ['Why?', '为什么？', '7.1. one']) {
+    write(title);
+    assert.throws(() => checkLessonIndexes(root), /lesson topic/);
+  }
+  write('renamed');
+  assert.throws(() => checkLessonIndexes(root), /title mismatch/);
 });

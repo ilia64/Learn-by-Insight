@@ -1,4 +1,4 @@
-# 7.4. Что передаёт Value?
+# Векторы значений (Value)
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -34,4 +34,4 @@
 
 ---
 
-[← 7.3. Query и Key](query-key.md) · [Оглавление](README.md) · [7.5. Проекции QKV →](qkv-projections.md)
+[← 7.3. Запросы и ключи (Query и Key)](query-key.md) · [Оглавление](README.md) · [7.5. Проекции Q, K и V →](qkv-projections.md)

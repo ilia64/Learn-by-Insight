@@ -1,4 +1,4 @@
-# 7.8. Зачем делить оценки на √dₖ?
+# Масштабирование оценок внимания
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -38,4 +38,4 @@ dₖ — число координат каждого ключа и совмес
 
 ---
 
-[← 7.7. Матрица внимания](attention-matrix.md) · [Оглавление](README.md) · [7.9. Причинная маска →](causal-mask.md)
+[← 7.7. Матрица внимания](attention-matrix.md) · [Оглавление](README.md) · [7.9. Причинная маска (Causal Mask) →](causal-mask.md)

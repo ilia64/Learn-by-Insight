@@ -1,4 +1,4 @@
-# 7.3. Откуда Softmax берёт оценки?
+# Запросы и ключи (Query и Key)
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -46,4 +46,4 @@ Query [1, 0] и два Key по 2 числа
 
 ---
 
-[← 7.2. Softmax](softmax.md) · [Оглавление](README.md) · [7.4. Value →](value.md)
+[← 7.2. Функция Softmax и доли внимания](softmax.md) · [Оглавление](README.md) · [7.4. Векторы значений (Value) →](value.md)

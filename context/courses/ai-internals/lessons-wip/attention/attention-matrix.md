@@ -1,4 +1,4 @@
-# 7.7. Чем матрица внимания отличается от таблицы оценок?
+# Матрица внимания
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -34,4 +34,4 @@
 
 ---
 
-[← 7.6. Оценки](attention-scores.md) · [Оглавление](README.md) · [7.8. Масштаб →](attention-scaling.md)
+[← 7.6. Оценки внимания и произведение QKᵀ](attention-scores.md) · [Оглавление](README.md) · [7.8. Масштабирование оценок внимания →](attention-scaling.md)

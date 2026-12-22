@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lessonTitle } from '../tools/lesson-title.mjs';
 import { marked } from 'marked';
 import { checkAnchors, readRoutes } from '../tools/content.mjs';
 
@@ -29,7 +30,7 @@ for (const course of courses) {
     const source = 'context/courses/' + course.id + '/lessons/' + id + '.md';
     assert(routes.has('/' + path + '/'), 'Missing pilot route: ' + path);
     const text = read(source);
-    const title = text.match(/^# (.+)$/m)[1].replace(/^\d+\.\s*/, '');
+    const title = lessonTitle(text, source);
     const item = {path,source,title,text,id};
     bySource.set(source,item);
     return item;
@@ -58,7 +59,7 @@ function lessonBody(item) {
     text = text.replace('](examples/matrix.md)','](#matrix)')
       .replace('[Qwen2.5-7B-Instruct](../knowledge/references.md)',
         '[Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json)');
-    text += '\n\n<h2 id="matrix">Как найти число в матрице?</h2>\n\n' + matrix;
+    text += '\n\n<h2 id="matrix">Строки, столбцы и элементы матрицы</h2>\n\n' + matrix;
   }
   text = text.replace(/\]\(([^)#]+\.md)(#[^)]+)?\)/g, (_,file,anchor) => {
     const next = bySource.get(posix.join(posix.dirname(item.source),file));
@@ -69,13 +70,13 @@ function lessonBody(item) {
     .replaceAll('</table>','</table></div>');
 }
 
-page('', 'Бесплатные курсы', '<small>Два курса · семь уроков</small><h1>Разберись в ИИ<br>на примерах</h1>' +
-  '<p class="lead">Начни с первого запроса или загляни внутрь модели. Уроки открыты без регистрации.</p>' +
+page('', 'Бесплатные курсы', '<small>Два курса · семь уроков</small><h1>Бесплатные курсы<br>с практикой</h1>' +
+  '<p class="lead">Здесь авторы с помощью ИИ создают уроки на разные темы. Сейчас можно научиться писать промпты и разобраться, как работает нейросеть. Начни без регистрации.</p><p><a href="https://github.com/ilia64/Learn-by-Insight#readme">Об идее проекта и создании курсов →</a></p>' +
   '<div class="cards">' + courses.map(c => '<a class="card" href="' + href('',c.path) + '"><small>' +
   (c.items.length === 1 ? '1 урок' : '6 уроков') + '</small><h2>' + c.name + '</h2><p>' + c.note +
   '</p><b>К оглавлению →</b></a>').join('') + '</div>' +
-  '<a class="card lab" href="' + href('',lab) + '"><small>Интерактивная лаборатория</small>' +
-  '<h2>Что получит «мышь»?</h2><p>Меняй параметры Attention и наблюдай, как меняется вклад каждого слова.</p><b>Открыть симулятор →</b></a>');
+  '<a class="card lab" href="' + href('',lab) + '?step=2"><small>Интерактивная лаборатория</small>' +
+  '<h2>Механизм внимания и Softmax</h2><p>Измени оценку одного слова, чтобы «компьютерная» и «мышь» получили по 50% внимания.</p><b>Открыть симулятор →</b></a>');
 
 for (const course of courses) {
   page(course.path,course.name,'<small>Оглавление курса</small><h1>' + course.name +
@@ -108,7 +109,8 @@ for (const [path,html] of files) {
   for (const [,value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (value.startsWith('https://')) continue;
     assert(!value.startsWith('/') && !value.includes(':'),value);
-    const [url,fragment] = value.split('#');
+    const [raw,fragment] = value.split('#');
+    const url = raw.split('?')[0];
     const target = url ? posix.join(posix.dirname(path),url,url.endsWith('/') ? 'index.html' : '') : path;
     assert(files.has(target), path + ' -> ' + value);
     if (fragment) assert(files.get(target).includes('id="' + fragment + '"'), value);

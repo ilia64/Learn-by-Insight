@@ -1,4 +1,4 @@
-# 7.9. Как закрыть доступ к будущему?
+# Причинная маска (Causal Mask)
 
 [Home](../../../../../README.md) / [AI Context](../../../../INDEX.md) / [AI на пальцах](../../README.md) / [Черновики](../README.md) / [Attention](README.md)
 
@@ -34,4 +34,4 @@
 
 ---
 
-[← 7.8. Масштаб](attention-scaling.md) · [Оглавление](README.md) · [7.10. Порядок →](positional-encoding.md)
+[← 7.8. Масштабирование оценок внимания](attention-scaling.md) · [Оглавление](README.md) · [7.10. Позиционное кодирование →](positional-encoding.md)

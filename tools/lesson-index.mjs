@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { lessonTitle } from './lesson-title.mjs';
 import { checkDraft } from './content.mjs';
 import { checkAuthoring } from './authoring.mjs';
 
@@ -40,6 +41,12 @@ function checkIndex(folder, manifest, ids) {
     }
   }
   assert.deepEqual(toc.filter(link => order.includes(link)), order, 'Lesson order: ' + folder);
+  const labels = new Map([...rows.join('\n').matchAll(/\[([^\]\n]+)\]\(([^)]+\.md)\)/g)]
+    .map(([,label,file]) => [file, label.replace(/^\d+(?:\.\d+)*\.\s+/, '')]));
+  for (const file of order) {
+    const path = join(folder, file);
+    assert.equal(labels.get(file), lessonTitle(read(path), path), 'Lesson title mismatch: ' + path);
+  }
 }
 
 export function checkLessonIndexes(root) {
