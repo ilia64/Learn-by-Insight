@@ -32,7 +32,7 @@
 
 **Новая задача.** Сколько координат дают 28 выходов по 128 чисел?
 
-[Открыть опыт 7.12](content/attention-playground/interactive/index.html?step=12)
+[Открыть опыт 7.12](content/attention-playground/interactive/index.html?experiment=multi-head-attention)
 
 ---
 

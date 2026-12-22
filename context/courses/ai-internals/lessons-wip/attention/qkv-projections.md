@@ -33,7 +33,7 @@
 
 **Новая задача.** Чему равен V при x = (2, 0)?
 
-[Открыть опыт 7.5](content/attention-playground/interactive/index.html?step=5)
+[Открыть опыт 7.5](content/attention-playground/interactive/index.html?experiment=qkv-projections)
 
 ---
 

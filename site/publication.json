@@ -1,0 +1,33 @@
+{
+  "base": "https://ilia64.github.io/Learn-by-Insight/",
+  "locale": "ru",
+  "lab": "/ru/labs/attention/",
+  "courses": [
+    {
+      "id": "ai-basics",
+      "name": "Знакомство с ИИ",
+      "note": "Сформулируй первый запрос и уточни ответ на бытовом примере.",
+      "ids": [
+        "first-prompt"
+      ]
+    },
+    {
+      "id": "ai-internals",
+      "name": "Как устроен ИИ",
+      "note": "Проследи путь от текста и токенов до нейронов и слоёв.",
+      "ids": [
+        "request",
+        "tokens",
+        "embedding",
+        "neuron",
+        "weights",
+        "layers"
+      ]
+    }
+  ],
+  "extraAnchors": {
+    "ai-internals/embedding": [
+      "matrix"
+    ]
+  }
+}

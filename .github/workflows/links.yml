@@ -1,0 +1,32 @@
+name: Link monitoring
+on:
+  schedule:
+    - cron: '17 4 * * *'
+    - cron: '43 5 * * 1'
+    - cron: '23 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --prefix site --ignore-scripts --no-audit --no-fund
+      - name: Weekly external links
+        if: github.event.schedule == '43 5 * * 1' || github.event_name == 'workflow_dispatch'
+        run: node tools/links.mjs external | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Monthly source review queue
+        if: github.event.schedule == '23 6 1 * *' || github.event_name == 'workflow_dispatch'
+        run: node tools/links.mjs review | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Daily availability
+        if: github.event.schedule == '17 4 * * *' || github.event_name == 'workflow_dispatch'
+        run: node tools/links.mjs live

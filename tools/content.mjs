@@ -17,7 +17,7 @@ function list(value, context) {
   return value;
 }
 
-function readCourseV1(folder, course, locales, sources = join(folder, '../../context/courses', course.id, 'lessons')) {
+function readCourseV1(folder, course, locales, sources = join(folder, '../../context/courses', course.id, 'lessons'), register) {
   const chapters = new Set(), lessons = new Set(), routes = new Map();
   for (const chapter of list(course.chapters, course.id)) {
     uniqueId(chapters, chapter.id, course.id);
@@ -38,6 +38,8 @@ function readCourseV1(folder, course, locales, sources = join(folder, '../../con
         const source = join(sources, lesson.sourceFile);
         checkBlocks(blocks, readFileSync(source, 'utf8'), route);
       }
+      register?.({key:course.id + '/' + id, locale:lesson.sourceLocale, chapter:chapter.id,
+        route, blocks:[...blocks], source:lesson.sourceFile && 'context/courses/' + course.id + '/lessons/' + lesson.sourceFile});
       routes.set(route, blocks);
     }
   }
@@ -73,7 +75,7 @@ export function checkDraft(root, folder, courseId, chapterId) {
   reader(content, course, readLocales(root), folder);
 }
 
-export function readRoutes(root) {
+export function readRoutes(root, register) {
   const locales = readLocales(root), routes = new Map();
   const content = join(root, 'content');
   for (const entry of readdirSync(content, {withFileTypes:true})) {
@@ -84,7 +86,7 @@ export function readRoutes(root) {
     assert.equal(course.id, entry.name);
     const reader = readers.get(course.schemaVersion);
     assert(reader, 'Unknown course schema: ' + course.id);
-    for (const [route, blocks] of reader(folder, course, locales)) {
+    for (const [route, blocks] of reader(folder, course, locales, undefined, register)) {
       assert(!routes.has(route), 'Route collision: ' + route);
       routes.set(route, blocks);
     }

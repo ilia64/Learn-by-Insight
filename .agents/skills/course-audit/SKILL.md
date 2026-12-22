@@ -11,4 +11,6 @@ description: Проверь актуальность существующих т
 
 Сверь названия тем в программе, оглавлении, H1 и переходах по [шаблону](../../../context/workflows/template.md). Отметь названия, требующие знания сюжета урока.
 
+Проверь check, orphans и ссылки между курсами. См. [проверки ссылок](../../../context/workflows/links.md).
+
 [Home](../../../README.md) / [AI Context](../../../context/INDEX.md) / [Каталог Skills](../../../context/workflows/skills.md)

@@ -4,19 +4,17 @@ import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lessonTitle } from '../tools/lesson-title.mjs';
 import { marked } from 'marked';
-import { checkAnchors, readRoutes } from '../tools/content.mjs';
+import { registry, redirectHtml, checkExperiment } from '../tools/links/registry.mjs';
+import { checkAnchors } from '../tools/content.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = join(root, 'dist/pages');
 const read = path => readFileSync(join(root,path),'utf8').replaceAll('\r\n','\n');
-const routes = readRoutes(root);
+const {routes,config,items,redirects,sources,resolve} = registry(root);
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const href = (from,to) => (posix.relative(from,to) || '.') + '/';
-const lab = 'ru/labs/attention';
-const courses = [
-  {id:'ai-basics', name:'Знакомство с ИИ', note:'Сформулируй первый запрос и уточни ответ на бытовом примере.', ids:['first-prompt']},
-  {id:'ai-internals', name:'Как устроен ИИ', note:'Проследи путь от текста и токенов до нейронов и слоёв.', ids:['request','tokens','embedding','neuron','weights','layers']}
-];
+const lab = config.lab.slice(1,-1);
+const courses = config.courses;
 const files = new Map();
 const emit = (path, data) => {
   assert(!files.has(path) && !path.includes('..') && !path.startsWith('/'), path);
@@ -24,11 +22,10 @@ const emit = (path, data) => {
 };
 const bySource = new Map();
 for (const course of courses) {
-  course.path = 'ru/courses/' + course.id;
   course.items = course.ids.map(id => {
-    const path = course.path + '/foundations/' + id;
-    const source = 'context/courses/' + course.id + '/lessons/' + id + '.md';
-    assert(routes.has('/' + path + '/'), 'Missing pilot route: ' + path);
+    const key = course.id + '/' + id;
+    const path = resolve(key).slice(1,-1);
+    const {source} = items.find(entry => entry.key === key);
     const text = read(source);
     const title = lessonTitle(text, source);
     const item = {path,source,title,text,id};
@@ -58,7 +55,7 @@ function lessonBody(item) {
       .split('## English')[0].split('\n').slice(6).join('\n');
     text = text.replace('](examples/matrix.md)','](#matrix)')
       .replace('[Qwen2.5-7B-Instruct](../knowledge/references.md)',
-        '[Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json)');
+        '[Qwen2.5-7B-Instruct](' + sources['qwen-config'].url + ')');
     text += '\n\n<h2 id="matrix">Строки, столбцы и элементы матрицы</h2>\n\n' + matrix;
   }
   text = text.replace(/\]\(([^)#]+\.md)(#[^)]+)?\)/g, (_,file,anchor) => {
@@ -70,12 +67,12 @@ function lessonBody(item) {
     .replaceAll('</table>','</table></div>');
 }
 
-page('', 'Бесплатные курсы', '<small>Два курса · семь уроков</small><h1>Бесплатные курсы<br>с практикой</h1>' +
-  '<p class="lead">Здесь авторы с помощью ИИ создают уроки на разные темы. Сейчас можно научиться писать промпты и разобраться, как работает нейросеть. Начни без регистрации.</p><p><a href="https://github.com/ilia64/Learn-by-Insight#readme">Об идее проекта и создании курсов →</a></p>' +
+page('', 'Бесплатные курсы', '<small>Доступно без регистрации</small><h1>Бесплатные курсы<br>с практикой</h1>' +
+  '<p class="lead">Здесь авторы с помощью ИИ создают уроки на разные темы. Сейчас можно научиться писать промпты и разобраться, как работает нейросеть.</p><p><a href="https://github.com/ilia64/Learn-by-Insight#readme">Об идее проекта и создании курсов →</a></p>' +
   '<div class="cards">' + courses.map(c => '<a class="card" href="' + href('',c.path) + '"><small>' +
-  (c.items.length === 1 ? '1 урок' : '6 уроков') + '</small><h2>' + c.name + '</h2><p>' + c.note +
+  (c.items.length + ' ' + ({one:'урок',few:'урока',many:'уроков'}[new Intl.PluralRules('ru').select(c.items.length)])) + '</small><h2>' + c.name + '</h2><p>' + c.note +
   '</p><b>К оглавлению →</b></a>').join('') + '</div>' +
-  '<a class="card lab" href="' + href('',lab) + '?step=2"><small>Интерактивная лаборатория</small>' +
+  '<a class="card lab" href="' + href('',lab) + '?experiment=softmax"><small>Интерактивная лаборатория</small>' +
   '<h2>Механизм внимания и Softmax</h2><p>Измени оценку одного слова, чтобы «компьютерная» и «мышь» получили по 50% внимания.</p><b>Открыть симулятор →</b></a>');
 
 for (const course of courses) {
@@ -94,14 +91,16 @@ for (const course of courses) {
   }
 }
 
-// Only these four assets from the editorial laboratory are public.
+// Only these assets from the editorial laboratory are public.
 const source = 'context/courses/ai-internals/lessons-wip/attention/content/attention-playground/interactive/';
-for (const name of ['style.css','attention.js','ui.js']) emit(lab + '/' + name, read(source + name));
+for (const name of ['style.css','attention.js','experiments.js','ui.js']) emit(lab + '/' + name, read(source + name));
 emit(lab + '/index.html', read(source + 'index.html')
   .replace('<head>','<head><meta name="robots" content="noindex">')
   .replace('<strong>AI на пальцах</strong>','<a style="color:inherit" href="' + href(lab,'') + '">← Все курсы</a>')
   .replace('Глава 07 / Attention','Демо · Attention'));
 emit('site.css',read('site/site.css'));
+
+for (const [old,redirect] of redirects) emit(old.slice(1) + 'index.html',redirectHtml(old,redirect));
 
 // Verify links in the actual artifact, including deep links on project Pages.
 for (const [path,html] of files) {
@@ -112,6 +111,7 @@ for (const [path,html] of files) {
     const [raw,fragment] = value.split('#');
     const url = raw.split('?')[0];
     const target = url ? posix.join(posix.dirname(path),url,url.endsWith('/') ? 'index.html' : '') : path;
+    if (target === lab + '/index.html') checkExperiment(raw.split('?')[1]);
     assert(files.has(target), path + ' -> ' + value);
     if (fragment) assert(files.get(target).includes('id="' + fragment + '"'), value);
   }

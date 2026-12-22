@@ -2,6 +2,8 @@
 
 [Home](../../README.md) / [AI Context](../INDEX.md)
 
+[Проверки ссылок](links.md) выполняются после установки зависимостей сайта. Для локального запуска unit-тестов сначала выполни npm ci --prefix site --ignore-scripts.
+
 [GitHub Actions](../../.github/workflows/verify.yml) запускается при Pull Request, push в main или вручную, если репозиторий разрешает Actions. Права workflow ограничены чтением содержимого.
 
 1. Windows и Linux с Node.js 24 проверяют Git-индекс, структуру и оглавления. Отдельно запускаются unit-тесты и тесты учебных симуляторов.

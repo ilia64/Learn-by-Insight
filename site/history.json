@@ -1,0 +1,56 @@
+{
+  "/ru/courses/ai-basics/foundations/first-prompt/": {
+    "key": "ai-basics/first-prompt",
+    "blocks": [
+      "intro",
+      "examples",
+      "practice",
+      "summary"
+    ]
+  },
+  "/ru/courses/ai-internals/foundations/request/": {
+    "key": "ai-internals/request",
+    "blocks": [
+      "intro",
+      "context",
+      "practice",
+      "summary"
+    ]
+  },
+  "/ru/courses/ai-internals/foundations/tokens/": {
+    "key": "ai-internals/tokens",
+    "blocks": [
+      "intro",
+      "practice"
+    ]
+  },
+  "/ru/courses/ai-internals/foundations/embedding/": {
+    "key": "ai-internals/embedding",
+    "blocks": [
+      "intro",
+      "practice",
+      "matrix"
+    ]
+  },
+  "/ru/courses/ai-internals/foundations/neuron/": {
+    "key": "ai-internals/neuron",
+    "blocks": [
+      "intro",
+      "practice"
+    ]
+  },
+  "/ru/courses/ai-internals/foundations/weights/": {
+    "key": "ai-internals/weights",
+    "blocks": [
+      "intro",
+      "practice"
+    ]
+  },
+  "/ru/courses/ai-internals/foundations/layers/": {
+    "key": "ai-internals/layers",
+    "blocks": [
+      "intro",
+      "practice"
+    ]
+  }
+}

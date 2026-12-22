@@ -42,7 +42,7 @@ Query [1, 0] и два Key по 2 числа
 
 **Новая задача.** При Q = [1, −1] сравни ключи [3, 2] и [2, 0]. Какой ключ даст большую оценку?
 
-[Открыть опыт 7.3](content/attention-playground/interactive/index.html?step=3)
+[Открыть опыт 7.3](content/attention-playground/interactive/index.html?experiment=query-key)
 
 ---
 

@@ -34,7 +34,7 @@ dₖ — число координат каждого ключа и совмес
 
 В симуляторе вернись к двум координатам. Сравни доли с делителем √2 и без него.
 
-[Открыть опыт 7.8](content/attention-playground/interactive/index.html?step=8)
+[Открыть опыт 7.8](content/attention-playground/interactive/index.html?experiment=attention-scaling)
 
 ---
 

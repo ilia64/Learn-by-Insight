@@ -32,7 +32,7 @@
 
 **Новая задача.** Оставь два запроса и пять ключей одинаковой ширины. Какова форма результата?
 
-[Открыть опыт 7.6](content/attention-playground/interactive/index.html?step=6)
+[Открыть опыт 7.6](content/attention-playground/interactive/index.html?experiment=attention-scores)
 
 ---
 

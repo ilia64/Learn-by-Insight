@@ -30,7 +30,7 @@
 
 **Новая задача.** Оставь эти V, но отдай соседу только 25%.
 
-[Открыть опыт 7.4](content/attention-playground/interactive/index.html?step=4)
+[Открыть опыт 7.4](content/attention-playground/interactive/index.html?experiment=value)
 
 ---
 

@@ -9,4 +9,6 @@ description: Проверь или исправь международное SEO
 
 Для страницы урока используй [название темы](../../../context/workflows/template.md) в H1, title и предпросмотре ссылки.
 
+Сверь redirects и историю URL перед изменением маршрутов. См. [проверки ссылок](../../../context/workflows/links.md).
+
 [Home](../../../README.md) / [AI Context](../../../context/INDEX.md) / [Каталог Skills](../../../context/workflows/skills.md)

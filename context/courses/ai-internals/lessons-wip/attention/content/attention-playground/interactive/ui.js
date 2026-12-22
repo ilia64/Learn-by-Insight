@@ -1,33 +1,36 @@
 const get = id => document.getElementById(id);
 const steps = [
-  ['Смешивание','Что изменится при замене соседа?', 'Lerp от мыши к соседу. На правом конце весь вклад даёт сосед.'],
-  ['Softmax','Сдвинь обе оценки одинаково. Изменится ли смесь?', 'Меняй разрыв между оценками. Общая прибавка при делении сокращается.'],
-  ['Query и Key','Какую координату ключа читает запрос?', 'Сначала умножь соответствующие пары координат. Сложи оба произведения.'],
-  ['Value','Можно ли изменить выход без изменения долей?', 'Доли уже вычислены. Новый V меняет только передаваемое содержимое.'],
-  ['Проекции','Измени одну координату входа мыши. Какие строки изменились?', 'Q = (b, a), K = (1.56a, b), V = (8a + 4b, 4b). Веса фиксированы, Bias нет.'],
-  ['Оценки','Сравни две ячейки по разные стороны диагонали.', 'Строка указывает источник запроса, столбец указывает ключ.'],
-  ['Матрица','Проверь, где доли дают единицу.', 'У каждой позиции своя строка и свой бюджет в 100%.'],
-  ['Масштаб','Сравни доли до и после деления на √2.', 'Положительный делитель сохраняет порядок оценок и меняет их разность.'],
-  ['Маска','Разреши первой позиции заглянуть вперёд. Что изменится?', 'Маска заменяет закрытую оценку на −∞ до Softmax.'],
-  ['Позиция','Что произойдёт при перестановке двух записей?', 'Здесь фиксируем доли мест и сравниваем с долями, которые перемещаются вместе с V.'],
-  ['RoPE','Что произойдёт с оценкой при шаге поворота 90°?', 'Позиция 0 остаётся неподвижной. На позиции 1 поворачиваются Q и K. V сохраняются.'],
-  ['Головы','Что потеряем, усреднив выходы голов?', 'У головы B запрос противоположен A. У обеих V берём только первую координату.'],
-  ['Проекция выхода','Как изменится разность, если доли станут равными?', 'Два канала после склейки преобразуем в полусумму и разность.'],
-  ['Вся цепочка','Сделай прогноз. Измени один параметр и найди первую изменившуюся таблицу.', 'Сверяй Q и K, затем оценки, маску, доли и V. В режиме двух голов запрос B равен −Q, у обеих голов V одномерны.']
+  ['context-mixing','Смешивание','Что изменится при замене соседа?', 'Lerp от мыши к соседу. На правом конце весь вклад даёт сосед.'],
+  ['softmax','Softmax','Сдвинь обе оценки одинаково. Изменится ли смесь?', 'Меняй разрыв между оценками. Общая прибавка при делении сокращается.'],
+  ['query-key','Query и Key','Какую координату ключа читает запрос?', 'Сначала умножь соответствующие пары координат. Сложи оба произведения.'],
+  ['value','Value','Можно ли изменить выход без изменения долей?', 'Доли уже вычислены. Новый V меняет только передаваемое содержимое.'],
+  ['qkv-projections','Проекции','Измени одну координату входа мыши. Какие строки изменились?', 'Q = (b, a), K = (1.56a, b), V = (8a + 4b, 4b). Веса фиксированы, Bias нет.'],
+  ['attention-scores','Оценки','Сравни две ячейки по разные стороны диагонали.', 'Строка указывает источник запроса, столбец указывает ключ.'],
+  ['attention-matrix','Матрица','Проверь, где доли дают единицу.', 'У каждой позиции своя строка и свой бюджет в 100%.'],
+  ['attention-scaling','Масштаб','Сравни доли до и после деления на √2.', 'Положительный делитель сохраняет порядок оценок и меняет их разность.'],
+  ['causal-mask','Маска','Разреши первой позиции заглянуть вперёд. Что изменится?', 'Маска заменяет закрытую оценку на −∞ до Softmax.'],
+  ['positional-encoding','Позиция','Что произойдёт при перестановке двух записей?', 'Здесь фиксируем доли мест и сравниваем с долями, которые перемещаются вместе с V.'],
+  ['rope','RoPE','Что произойдёт с оценкой при шаге поворота 90°?', 'Позиция 0 остаётся неподвижной. На позиции 1 поворачиваются Q и K. V сохраняются.'],
+  ['multi-head-attention','Головы','Что потеряем, усреднив выходы голов?', 'У головы B запрос противоположен A. У обеих V берём только первую координату.'],
+  ['output-projection','Проекция выхода','Как изменится разность, если доли станут равными?', 'Два канала после склейки преобразуем в полусумму и разность.'],
+  ['attention-playground','Вся цепочка','Сделай прогноз. Измени один параметр и найди первую изменившуюся таблицу.', 'Сверяй Q и K, затем оценки, маску, доли и V. В режиме двух голов запрос B равен −Q, у обеих голов V одномерны.']
 ];
 const select = get('step');
-steps.forEach(([name],i) => select.add(new Option('7.'+(i+1)+' · '+name,i+1)));
-const requested = Number(new URLSearchParams(location.search).get('step'));
-select.value = steps[requested-1] ? requested : 14;
+steps.forEach(([id,name],i) => select.add(new Option('7.'+(i+1)+' · '+name,id)));
+const requested = experiments.resolve(new URLSearchParams(location.search));
+select.value = steps.some(([id]) => id === requested) ? requested : 'attention-playground';
+// Calculation branches use the original operation numbers, even after reordering.
+const operation = () => experiments.legacy.indexOf(select.value) + 1;
 const val = id => Number(get(id)?.value ?? 0);
 const on = id => !!get(id)?.checked;
 const fmt = x => x === -Infinity ? '−∞' : String(Number(x.toFixed(3)));
 const vec = row => '('+row.map(fmt).join('; ')+')';
 function setup() {
-  const n = val('step');
-  document.querySelector('h1').textContent = 'Attention · ' + steps[n-1][0];
-  get('prompt').textContent = steps[n-1][1];
-  get('help').textContent = steps[n-1][2];
+  const n = operation();
+  const [,name,prompt,help] = steps[select.selectedIndex];
+  document.querySelector('h1').textContent = 'Attention · ' + name;
+  get('prompt').textContent = prompt;
+  get('help').textContent = help;
   const controls = [];
   function range(id,name,min,max,value,step=1) {
     controls.push('<label>'+name+' <output id="'+id+'Out" for="'+id+'"></output><input type="range" id="'+id+
@@ -67,7 +70,7 @@ function setup() {
   render();
 }
 function render() {
-  const n = val('step'), two = n===12 || n===13 || on('two');
+  const n = operation(), two = n===12 || n===13 || on('two');
   for (const input of document.querySelectorAll('input[type=range]')) get(input.id+'Out').textContent=input.value;
   const cards = [];
   function note(title,body) {cards.push('<article><b>'+title+'</b><p>'+body+'</p></article>')}
@@ -123,7 +126,15 @@ function render() {
   get('answer').innerHTML=(two?(n===12?'После склейки':'После Wₒ'):'Взвешенная сумма')+'<strong>'+vec(output)+'</strong>';
   get('trace').innerHTML=cards.join('');
 }
-select.onchange=setup;
+select.onchange = () => {
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('step');
+    url.searchParams.set('experiment', select.value);
+    history.replaceState(null, '', url);
+  }
+  setup();
+};
 get('controls').oninput=render;
 get('reset').onclick=setup;
 setup();

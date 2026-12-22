@@ -30,7 +30,7 @@
 
 **Новая задача.** Сколько разрешённых ячеек во всей таблице 4 × 4 с диагональю?
 
-[Открыть опыт 7.9](content/attention-playground/interactive/index.html?step=9)
+[Открыть опыт 7.9](content/attention-playground/interactive/index.html?experiment=causal-mask)
 
 ---
 

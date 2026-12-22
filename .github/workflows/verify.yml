@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - run: npm ci --prefix site --ignore-scripts --no-audit --no-fund
+      - run: node tools/links.mjs check
+
       - name: Check committed content
         run: node tools/check.mjs --staged
       - name: Unit tests and lesson simulations
@@ -116,3 +119,13 @@ jobs:
       - name: Publish pilot
         id: deploy
         uses: actions/deploy-pages@v5
+
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check public pages after delivery
+        continue-on-error: true
+        run: node tools/links.mjs live

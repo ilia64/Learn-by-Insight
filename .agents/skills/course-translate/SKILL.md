@@ -9,4 +9,6 @@ description: Переведи урок или страницу портала и
 
 Переведи название темы один раз для H1, оглавления и переходов по [шаблону](../../../context/workflows/template.md). Вопросы оставь внутри заданий.
 
+Проверь resolve для целевой локали и каждого связанного блока. См. [проверки ссылок](../../../context/workflows/links.md).
+
 [Home](../../../README.md) / [AI Context](../../../context/INDEX.md) / [Каталог Skills](../../../context/workflows/skills.md)

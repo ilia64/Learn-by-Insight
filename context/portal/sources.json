@@ -1,0 +1,65 @@
+{
+  "qwen-config": {
+    "title": "Конфигурация Qwen",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  },
+  "qwen-card": {
+    "title": "Карточка модели",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  },
+  "qwen-transformers": {
+    "title": "Реализация Qwen2 в Transformers",
+    "url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen2/modeling_qwen2.py",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  },
+  "qwen-gguf": {
+    "title": "Варианты GGUF и размеры частей файлов",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  },
+  "attention-paper": {
+    "title": "Attention Is All You Need, раздел 3.2",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "owner": "ai-internals",
+    "type": "paper",
+    "reviewDays": 180
+  },
+  "transformers-cache": {
+    "title": "Кеш",
+    "url": "https://huggingface.co/docs/transformers/en/cache_explanation",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  },
+  "openai-tokens": {
+    "title": "Подсчёт токенов",
+    "url": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  },
+  "codex-chats": {
+    "title": "Длинные чаты Codex",
+    "url": "https://learn.chatgpt.com/guides/best-practices",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  },
+  "prompt-caching": {
+    "title": "Временное кеширование промпта в API",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "owner": "ai-internals",
+    "type": "reference",
+    "reviewDays": 180
+  }
+}
