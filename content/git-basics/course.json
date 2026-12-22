@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "git-basics",
+  "chapters": [
+    {
+      "id": "local",
+      "lessons": [
+        "first-commit",
+        "changes",
+        "history"
+      ]
+    }
+  ],
+  "domain": "development",
+  "level": {
+    "entry": "beginner",
+    "target": "beginner"
+  },
+  "topics": [
+    "git",
+    "version-control"
+  ]
+}

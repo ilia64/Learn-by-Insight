@@ -2,7 +2,70 @@
   "schemaVersion": 1,
   "course": {
     "revision": 1,
-    "stage": "wip"
+    "stage": "approved",
+    "test": {
+      "revision": 1,
+      "result": "passed",
+      "digest": "b14c704f30f62f5151df5e456736479abbc93e3be943c6e0e14bd7cad242a626",
+      "summary": "Основной путь first-commit → changes → history проходим без вставок; выводы команд в уроках — реальные прогоны на Git 2.50.1 (22.12.2026). После переноса ссылки программы поправлены на lessons/.",
+      "route": [
+        "first-commit",
+        "changes",
+        "history"
+      ]
+    },
+    "approval": {
+      "by": "author",
+      "revision": 1,
+      "digest": "b14c704f30f62f5151df5e456736479abbc93e3be943c6e0e14bd7cad242a626",
+      "date": "2026-12-22"
+    }
   },
-  "lessons": {}
+  "lessons": {
+    "first-commit": {
+      "stage": "approved",
+      "test": {
+        "revision": 1,
+        "result": "passed",
+        "digest": "a17b7f00c5a47cf5f492c85e141d8575ab1d59e712e99cd7c382013c1f11b18d",
+        "summary": "init/status/add/commit/log выполнены в scratch-репозитории; ответ сверен с ключом, повтор (второй файл) проверен на новых данных."
+      },
+      "approval": {
+        "by": "author",
+        "revision": 1,
+        "digest": "a17b7f00c5a47cf5f492c85e141d8575ab1d59e712e99cd7c382013c1f11b18d",
+        "date": "2026-12-22"
+      }
+    },
+    "changes": {
+      "stage": "approved",
+      "test": {
+        "revision": 1,
+        "result": "passed",
+        "digest": "897f7168e4a10b6d6df9d6bdb337fed74ff518a03ec87c9b2cf47610fc9b5eed",
+        "summary": "status/diff/commit выполнены в scratch-репозитории; повтор (удаление строки — знак минуса) проверен на новых данных."
+      },
+      "approval": {
+        "by": "author",
+        "revision": 1,
+        "digest": "897f7168e4a10b6d6df9d6bdb337fed74ff518a03ec87c9b2cf47610fc9b5eed",
+        "date": "2026-12-22"
+      }
+    },
+    "history": {
+      "stage": "approved",
+      "test": {
+        "revision": 1,
+        "result": "passed",
+        "digest": "612b93cd9bc712698f068c2c350eb6692c5027d1b85248906bb7678f6b7ee7d2",
+        "summary": "log/show выполнены в scratch-репозитории; повтор (показ файла во второй версии) проверен на новых данных."
+      },
+      "approval": {
+        "by": "author",
+        "revision": 1,
+        "digest": "612b93cd9bc712698f068c2c350eb6692c5027d1b85248906bb7678f6b7ee7d2",
+        "date": "2026-12-22"
+      }
+    }
+  }
 }

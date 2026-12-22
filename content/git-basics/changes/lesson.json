@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "changes",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "changes.md",
+  "blocks": [
+    "intro",
+    "example",
+    "practice"
+  ]
+}

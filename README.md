@@ -69,7 +69,7 @@ Markdown хранит тексты уроков и инструкции для �
 | `ai-basics` | [Знакомство с ИИ](context/courses/ai-basics/README.md) | Начальный | Программа и пробное занятие |
 | `ai-internals` | [Как устроен искусственный интеллект](context/courses/ai-internals/README.md) · [Оглавление уроков](context/courses/ai-internals/lessons/README.md) | Начальный → средний | Пилот |
 | `ai-engineering` | [Инженерия искусственного интеллекта](context/courses/ai-engineering/README.md) | Продвинутый | План |
-| `git-basics` | [Git с нуля](context/courses/git-basics/README.md) | Начальный | Идея |
+| `git-basics` | [Git с нуля](context/courses/git-basics/README.md) | Начальный | Программа и маршрут |
 
 <!-- courses:end -->
 
