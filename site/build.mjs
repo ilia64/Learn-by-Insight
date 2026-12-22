@@ -1,3 +1,4 @@
+import { renderCourse } from './ai-internals/course.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, posix } from 'node:path';
@@ -76,6 +77,10 @@ page('', 'Бесплатные курсы', '<small>Доступно без ре
   '<h2>Механизм внимания и Softmax</h2><p>Измени оценку одного слова, чтобы «компьютерная» и «мышь» получили по 50% внимания.</p><b>Открыть симулятор →</b></a>');
 
 for (const course of courses) {
+  if (course.id === 'ai-internals') {
+    renderCourse({course,href,lab,emit,read,lessonBody,esc,check:(path,html)=>checkAnchors(routes,path,html)});
+    continue;
+  }
   page(course.path,course.name,'<small>Оглавление курса</small><h1>' + course.name +
     '</h1><p class="lead">' + course.note + '</p><ol>' + course.items.map(item =>
       '<li><a href="' + href(course.path,item.path) + '">' + esc(item.title) + '</a></li>').join('') + '</ol>');
