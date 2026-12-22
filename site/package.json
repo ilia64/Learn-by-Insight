@@ -1,0 +1,7 @@
+{
+  "name": "learn-by-insight-pages",
+  "private": true,
+  "dependencies": {
+    "marked": "17.0.1"
+  }
+}

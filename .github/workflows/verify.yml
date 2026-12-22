@@ -17,10 +17,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Check committed content
@@ -33,24 +33,41 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Validate Compose and start isolated services
         run: |
           docker compose -f compose.yaml config --quiet
           docker compose -f compose.yaml up -d
-      - name: Probe Nginx, Node and SQLite
+      - name: Wait for Nginx, Node and SQLite
+        shell: bash
         run: |
-          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 --max-time 5 http://127.0.0.1:4180/api/v1/health |
-            jq -e '.ok == true and .schema >= 1'
-          docker compose -f compose.yaml run --rm --no-deps api node /app/backup.mjs
+          set -euo pipefail
+          response="$RUNNER_TEMP/health.json"
+          for attempt in {1..30}; do
+            if curl -fsS --connect-timeout 2 --max-time 4 -o "$response" http://127.0.0.1:4180/api/v1/health &&
+               jq -e '.ok == true and (.schema | type == "number" and . >= 1)' "$response" >/dev/null; then
+              echo "Portal ready (attempt $attempt)"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::API health did not become ready"
+          exit 1
+      - name: Check database backup and restore
+        run: docker compose -f compose.yaml run --rm --no-deps api node /app/backup.mjs
+      - name: Diagnose failed services
+        if: failure()
+        run: |
+          docker compose -f compose.yaml ps -a
+          docker compose -f compose.yaml logs --no-color --tail=120 web api
       - name: Stop disposable stack
         if: always()
         run: docker compose -f compose.yaml down --volumes
       - name: Deliver verified local stack from main
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: local-stack-${{ github.sha }}
           retention-days: 7
@@ -60,3 +77,42 @@ jobs:
             infra/nginx.conf
             infra/api.mjs
             infra/backup.mjs
+
+  pages-build:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --prefix site --ignore-scripts --no-audit --no-fund
+      - run: node site/build.mjs
+      - name: Upload public files only
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/pages
+
+  pages-deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: pages-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish pilot
+        id: deploy
+        uses: actions/deploy-pages@v5

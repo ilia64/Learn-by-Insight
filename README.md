@@ -4,7 +4,7 @@
 
 [Структура проекта и правила расширения](context/workflows/repository.md) · [Размещение и переезд](context/portal/delivery.md)
 
-[Локальный стенд Docker Compose](infra/README.md) · [CI и доставка](context/workflows/ci.md)
+[Открыть демо](https://ilia64.github.io/Learn-by-Insight/) · [Локальный стенд Docker Compose](infra/README.md) · [CI и доставка](context/workflows/ci.md)
 
 [Идеи на рассмотрение](context/ideas/README.md) · [Каталог Skills](context/workflows/skills.md) · [Codex, Claude Code, Qwen Code и параллельная работа](context/workflows/delegation.md)
 
