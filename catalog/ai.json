@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "ai",
+  "title": {
+    "ru": "Искусственный интеллект",
+    "en": "Artificial intelligence"
+  },
+  "groups": [
+    {
+      "id": "practice",
+      "title": {
+        "ru": "Использование ИИ",
+        "en": "Using AI"
+      },
+      "courses": [
+        "ai-basics"
+      ]
+    },
+    {
+      "id": "internals",
+      "title": {
+        "ru": "Устройство моделей",
+        "en": "How models work"
+      },
+      "courses": [
+        "ai-internals"
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": {
+        "ru": "Инженерия ИИ",
+        "en": "AI engineering"
+      },
+      "courses": [
+        "ai-engineering"
+      ]
+    }
+  ]
+}

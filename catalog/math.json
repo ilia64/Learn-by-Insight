@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "math",
+  "title": {
+    "ru": "Математика",
+    "en": "Mathematics"
+  },
+  "groups": [
+    {
+      "id": "algebra",
+      "title": {
+        "ru": "Алгебра",
+        "en": "Algebra"
+      },
+      "courses": []
+    },
+    {
+      "id": "geometry",
+      "title": {
+        "ru": "Геометрия",
+        "en": "Geometry"
+      },
+      "courses": []
+    },
+    {
+      "id": "probability",
+      "title": {
+        "ru": "Теория вероятностей",
+        "en": "Probability"
+      },
+      "courses": []
+    }
+  ]
+}

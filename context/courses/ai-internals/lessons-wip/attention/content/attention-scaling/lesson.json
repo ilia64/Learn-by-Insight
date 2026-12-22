@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "attention-scaling",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "attention-scaling.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "revision": 1,
+    "stage": "pilot"
+  },
+  "lessons": {
+    "context-mixing": {
+      "stage": "wip"
+    },
+    "softmax": {
+      "stage": "wip"
+    },
+    "query-key": {
+      "stage": "wip"
+    },
+    "value": {
+      "stage": "wip"
+    },
+    "qkv-projections": {
+      "stage": "wip"
+    },
+    "attention-scores": {
+      "stage": "wip"
+    },
+    "attention-matrix": {
+      "stage": "wip"
+    },
+    "attention-scaling": {
+      "stage": "wip"
+    },
+    "causal-mask": {
+      "stage": "wip"
+    },
+    "positional-encoding": {
+      "stage": "wip"
+    },
+    "rope": {
+      "stage": "wip"
+    },
+    "multi-head-attention": {
+      "stage": "wip"
+    },
+    "output-projection": {
+      "stage": "wip"
+    },
+    "attention-playground": {
+      "stage": "wip"
+    },
+    "attention-practice": {
+      "stage": "wip"
+    }
+  }
+}

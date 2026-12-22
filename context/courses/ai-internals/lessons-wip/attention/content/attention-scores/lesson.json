@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "attention-scores",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "attention-scores.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

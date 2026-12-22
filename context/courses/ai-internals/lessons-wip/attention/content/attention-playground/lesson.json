@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "attention-playground",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "attention-playground.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

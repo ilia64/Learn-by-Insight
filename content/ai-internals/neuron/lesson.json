@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "neuron",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "neuron.md",
+  "blocks": [
+    "intro",
+    "practice"
+  ]
+}

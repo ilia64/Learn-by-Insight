@@ -1,0 +1,902 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "AI-Course · эксперименты",
+    "version": "1.0.0",
+    "description": "Проект контракта. Ресурсы ещё не развёрнуты."
+  },
+  "servers": [
+    {
+      "url": "https://learn.example.org/api/v1"
+    }
+  ],
+  "paths": {
+    "/experiments/{experimentId}/versions/{version}/assignment": {
+      "parameters": [
+        {
+          "name": "experimentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          }
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "put": {
+        "operationId": "assignVariant",
+        "summary": "Закрепить вариант за текущим участником",
+        "security": [
+          {
+            "Participant": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Первое назначение",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "description": "Не кэшировать персональные ответы и сводки.",
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                },
+                "example": {
+                  "assignmentId": "b48fb15d-d676-4726-9ff6-5f4bca1f4bd6",
+                  "variant": "B"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Повтор того же назначения",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "description": "Не кэшировать персональные ответы и сводки.",
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                },
+                "example": {
+                  "assignmentId": "b48fb15d-d676-4726-9ff6-5f4bca1f4bd6",
+                  "variant": "B"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Участие недоступно, показать базовый урок",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "description": "Не кэшировать персональные ответы и сводки.",
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Target"
+              },
+              "example": {
+                "courseId": "ai-internals",
+                "lessonId": "softmax",
+                "lessonRevision": 2,
+                "blockId": "calculation",
+                "locale": "ru"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/experiments/{experimentId}/versions/{version}/events/{eventId}": {
+      "parameters": [
+        {
+          "name": "experimentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          }
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        {
+          "name": "eventId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "putExperimentEvent",
+        "summary": "Сохранить одно событие с постоянным eventId",
+        "security": [
+          {
+            "Participant": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Событие принято впервые",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "description": "Не кэшировать персональные ответы и сводки.",
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Идентичный повтор уже учтён",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "description": "Не кэшировать персональные ответы и сводки.",
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              },
+              "examples": {
+                "exposure": {
+                  "value": {
+                    "schemaVersion": 1,
+                    "assignmentId": "b48fb15d-d676-4726-9ff6-5f4bca1f4bd6",
+                    "visitId": "b17284f0-2199-4eef-be09-763b30536872",
+                    "sequence": 1,
+                    "courseId": "ai-internals",
+                    "lessonId": "softmax",
+                    "lessonRevision": 2,
+                    "blockId": "calculation",
+                    "locale": "ru",
+                    "type": "ExperimentExposed"
+                  }
+                },
+                "attempt": {
+                  "value": {
+                    "schemaVersion": 1,
+                    "assignmentId": "b48fb15d-d676-4726-9ff6-5f4bca1f4bd6",
+                    "visitId": "b17284f0-2199-4eef-be09-763b30536872",
+                    "sequence": 2,
+                    "courseId": "ai-internals",
+                    "lessonId": "softmax",
+                    "lessonRevision": 2,
+                    "blockId": "practice",
+                    "locale": "ru",
+                    "type": "QuizAnswered",
+                    "taskId": "softmax-transfer",
+                    "taskRevision": 1,
+                    "attempt": 1,
+                    "correct": true,
+                    "assisted": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/experiments/{experimentId}/versions/{version}/results": {
+      "parameters": [
+        {
+          "name": "experimentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          }
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getExperimentResults",
+        "summary": "Прочитать агрегаты версии для редактора",
+        "security": [
+          {
+            "Editor": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Агрегаты по двум вариантам",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "description": "Не кэшировать персональные ответы и сводки.",
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                },
+                "example": {
+                  "target": {
+                    "courseId": "ai-internals",
+                    "lessonId": "softmax",
+                    "lessonRevision": 2,
+                    "blockId": "calculation",
+                    "locale": "ru"
+                  },
+                  "windowHours": 24,
+                  "asOf": "2026-12-22T12:00:00Z",
+                  "arms": [
+                    {
+                      "variant": "A",
+                      "exposed": 120,
+                      "matured": 100,
+                      "attempted": 80,
+                      "independentFirstCorrect": 45
+                    },
+                    {
+                      "variant": "B",
+                      "exposed": 125,
+                      "matured": 100,
+                      "attempted": 83,
+                      "independentFirstCorrect": 51
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Нет доступной для показа сводки",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "description": "Не кэшировать персональные ответы и сводки.",
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "Participant": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "experiment_session",
+        "description": "Временная сессия эксперимента после согласия, возможна без аккаунта."
+      },
+      "Editor": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Только для чтения агрегатов уполномоченным редактором."
+      }
+    },
+    "schemas": {
+      "Target": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "lessonId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "lessonRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "blockId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "locale": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$"
+          }
+        },
+        "required": [
+          "courseId",
+          "lessonId",
+          "lessonRevision",
+          "blockId",
+          "locale"
+        ]
+      },
+      "Assignment": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        "required": [
+          "assignmentId",
+          "variant"
+        ]
+      },
+      "Exposure": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "visitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "courseId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "lessonId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "lessonRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "blockId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "locale": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "ExperimentExposed"
+            ]
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "assignmentId",
+          "visitId",
+          "sequence",
+          "courseId",
+          "lessonId",
+          "lessonRevision",
+          "blockId",
+          "locale",
+          "type"
+        ]
+      },
+      "Attempt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "visitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "courseId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "lessonId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "lessonRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "blockId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "locale": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "QuizAnswered"
+            ]
+          },
+          "taskId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "taskRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "assisted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "assignmentId",
+          "visitId",
+          "sequence",
+          "courseId",
+          "lessonId",
+          "lessonRevision",
+          "blockId",
+          "locale",
+          "type",
+          "taskId",
+          "taskRevision",
+          "attempt",
+          "correct",
+          "assisted"
+        ]
+      },
+      "Event": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Exposure"
+          },
+          {
+            "$ref": "#/components/schemas/Attempt"
+          }
+        ]
+      },
+      "Arm": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "variant": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "exposed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matured": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attempted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "independentFirstCorrect": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "variant",
+          "exposed",
+          "matured",
+          "attempted",
+          "independentFirstCorrect"
+        ]
+      },
+      "Report": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "windowHours": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "arms": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/components/schemas/Arm"
+            }
+          }
+        },
+        "required": [
+          "target",
+          "windowHours",
+          "asOf",
+          "arms"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status"
+        ]
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Некорректный запрос",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Нужна авторизация редактора",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          },
+          "WWW-Authenticate": {
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Нет разрешения",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Эксперимент или версия не найдены",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Конфликт назначения, версии материала или события",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error415": {
+        "description": "Ожидается application/json",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "Превышен лимит запросов",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "string"
+            },
+            "example": "60"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Сервис временно недоступен",
+        "headers": {
+          "Cache-Control": {
+            "required": true,
+            "description": "Не кэшировать персональные ответы и сводки.",
+            "schema": {
+              "type": "string",
+              "const": "private, no-store"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "string"
+            },
+            "example": "60"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      }
+    }
+  }
+}

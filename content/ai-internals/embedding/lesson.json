@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "embedding",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "embedding.md",
+  "blocks": [
+    "intro",
+    "practice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "first-prompt",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "first-prompt.md",
+  "blocks": [
+    "intro",
+    "examples",
+    "practice",
+    "summary"
+  ]
+}

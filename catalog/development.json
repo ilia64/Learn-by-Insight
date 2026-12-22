@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "development",
+  "title": {
+    "ru": "Разработка",
+    "en": "Software development"
+  },
+  "groups": [
+    {
+      "id": "git",
+      "title": {
+        "ru": "Git",
+        "en": "Git"
+      },
+      "courses": [
+        "git-basics"
+      ]
+    }
+  ]
+}

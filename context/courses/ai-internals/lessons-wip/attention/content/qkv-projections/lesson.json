@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "qkv-projections",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "qkv-projections.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

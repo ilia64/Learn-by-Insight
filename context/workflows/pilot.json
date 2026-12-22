@@ -1,0 +1,13 @@
+{
+  "ai-basics": [
+    "first-prompt.md"
+  ],
+  "ai-internals": [
+    "request.md",
+    "tokens.md",
+    "embedding.md",
+    "neuron.md",
+    "weights.md",
+    "layers.md"
+  ]
+}

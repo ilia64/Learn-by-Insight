@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "query-key",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "query-key.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

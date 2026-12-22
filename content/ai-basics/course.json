@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ai-basics",
+  "domain": "ai",
+  "level": {
+    "entry": "beginner",
+    "target": "beginner"
+  },
+  "topics": [
+    "prompting"
+  ],
+  "chapters": [
+    {
+      "id": "foundations",
+      "lessons": [
+        "first-prompt"
+      ]
+    }
+  ]
+}

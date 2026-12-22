@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "attention-matrix",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "attention-matrix.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "weights",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "weights.md",
+  "blocks": [
+    "intro",
+    "practice"
+  ]
+}

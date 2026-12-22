@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "output-projection",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "output-projection.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "positional-encoding",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "positional-encoding.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

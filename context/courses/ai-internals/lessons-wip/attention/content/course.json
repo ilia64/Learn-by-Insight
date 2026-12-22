@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ai-internals",
+  "chapters": [
+    {
+      "id": "attention",
+      "lessons": [
+        "context-mixing",
+        "softmax",
+        "query-key",
+        "value",
+        "qkv-projections",
+        "attention-scores",
+        "attention-matrix",
+        "attention-scaling",
+        "causal-mask",
+        "positional-encoding",
+        "rope",
+        "multi-head-attention",
+        "output-projection",
+        "attention-playground",
+        "attention-practice"
+      ]
+    }
+  ],
+  "domain": "ai",
+  "level": {
+    "entry": "beginner",
+    "target": "intermediate"
+  },
+  "topics": [
+    "neural-networks",
+    "transformers",
+    "llm",
+    "agents"
+  ]
+}

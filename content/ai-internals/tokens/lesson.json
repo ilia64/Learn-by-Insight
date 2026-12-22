@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "tokens",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "tokens.md",
+  "blocks": [
+    "intro",
+    "practice"
+  ]
+}

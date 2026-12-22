@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "causal-mask",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "causal-mask.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

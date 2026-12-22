@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "ai-internals",
+  "chapters": [
+    {
+      "id": "foundations",
+      "lessons": [
+        "request",
+        "tokens",
+        "embedding",
+        "neuron",
+        "weights",
+        "layers"
+      ]
+    }
+  ],
+  "domain": "ai",
+  "level": {
+    "entry": "beginner",
+    "target": "intermediate"
+  },
+  "topics": [
+    "neural-networks",
+    "transformers",
+    "llm",
+    "agents"
+  ]
+}

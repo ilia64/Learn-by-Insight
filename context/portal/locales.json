@@ -1,0 +1,296 @@
+[
+  {
+    "tag": "ru",
+    "nameRu": "Русский",
+    "path": "/ru/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "en",
+    "nameRu": "Английский",
+    "path": "/en/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "zh-Hans",
+    "nameRu": "Китайский (упрощённый)",
+    "path": "/zh-hans/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "hi",
+    "nameRu": "Хинди",
+    "path": "/hi/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "es",
+    "nameRu": "Испанский",
+    "path": "/es/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "de",
+    "nameRu": "Немецкий",
+    "path": "/de/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "fr",
+    "nameRu": "Французский",
+    "path": "/fr/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "pt",
+    "nameRu": "Португальский",
+    "path": "/pt/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "it",
+    "nameRu": "Итальянский",
+    "path": "/it/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "ar",
+    "nameRu": "Арабский",
+    "path": "/ar/",
+    "dir": "rtl"
+  },
+  {
+    "tag": "ja",
+    "nameRu": "Японский",
+    "path": "/ja/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "ko",
+    "nameRu": "Корейский",
+    "path": "/ko/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "id",
+    "nameRu": "Индонезийский",
+    "path": "/id/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "bn",
+    "nameRu": "Бенгальский",
+    "path": "/bn/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "tr",
+    "nameRu": "Турецкий",
+    "path": "/tr/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "vi",
+    "nameRu": "Вьетнамский",
+    "path": "/vi/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "pl",
+    "nameRu": "Польский",
+    "path": "/pl/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "nl",
+    "nameRu": "Нидерландский",
+    "path": "/nl/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "uk",
+    "nameRu": "Украинский",
+    "path": "/uk/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "zh-Hant",
+    "nameRu": "Китайский (традиционный)",
+    "path": "/zh-hant/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "fa",
+    "nameRu": "Персидский",
+    "path": "/fa/",
+    "dir": "rtl"
+  },
+  {
+    "tag": "ur",
+    "nameRu": "Урду",
+    "path": "/ur/",
+    "dir": "rtl"
+  },
+  {
+    "tag": "ms",
+    "nameRu": "Малайский",
+    "path": "/ms/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "th",
+    "nameRu": "Тайский",
+    "path": "/th/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "fil",
+    "nameRu": "Филиппинский",
+    "path": "/fil/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "ta",
+    "nameRu": "Тамильский",
+    "path": "/ta/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "te",
+    "nameRu": "Телугу",
+    "path": "/te/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "mr",
+    "nameRu": "Маратхи",
+    "path": "/mr/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "pa-Guru",
+    "nameRu": "Панджаби (гурмукхи)",
+    "path": "/pa-guru/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "gu",
+    "nameRu": "Гуджарати",
+    "path": "/gu/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "sw",
+    "nameRu": "Суахили",
+    "path": "/sw/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "ha",
+    "nameRu": "Хауса",
+    "path": "/ha/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "he",
+    "nameRu": "Иврит",
+    "path": "/he/",
+    "dir": "rtl"
+  },
+  {
+    "tag": "cs",
+    "nameRu": "Чешский",
+    "path": "/cs/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "ro",
+    "nameRu": "Румынский",
+    "path": "/ro/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "el",
+    "nameRu": "Греческий",
+    "path": "/el/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "hu",
+    "nameRu": "Венгерский",
+    "path": "/hu/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "sv",
+    "nameRu": "Шведский",
+    "path": "/sv/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "da",
+    "nameRu": "Датский",
+    "path": "/da/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "fi",
+    "nameRu": "Финский",
+    "path": "/fi/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "nb",
+    "nameRu": "Норвежский (букмол)",
+    "path": "/nb/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "kk",
+    "nameRu": "Казахский",
+    "path": "/kk/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "uz",
+    "nameRu": "Узбекский",
+    "path": "/uz/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "az",
+    "nameRu": "Азербайджанский",
+    "path": "/az/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "be",
+    "nameRu": "Белорусский",
+    "path": "/be/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "pt-BR",
+    "nameRu": "Португальский (Бразилия)",
+    "path": "/pt-br/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "kn",
+    "nameRu": "Каннада",
+    "path": "/kn/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "ml",
+    "nameRu": "Малаялам",
+    "path": "/ml/",
+    "dir": "ltr"
+  },
+  {
+    "tag": "ne",
+    "nameRu": "Непальский",
+    "path": "/ne/",
+    "dir": "ltr"
+  }
+]

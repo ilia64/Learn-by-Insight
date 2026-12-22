@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "layers",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "layers.md",
+  "blocks": [
+    "intro",
+    "practice"
+  ]
+}

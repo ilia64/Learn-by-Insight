@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "design",
+  "title": {
+    "ru": "Дизайн интерфейсов",
+    "en": "Interface design"
+  },
+  "groups": [
+    {
+      "id": "figma",
+      "title": {
+        "ru": "Figma",
+        "en": "Figma"
+      },
+      "courses": []
+    },
+    {
+      "id": "ui",
+      "title": {
+        "ru": "Визуальный дизайн UI",
+        "en": "UI design"
+      },
+      "courses": []
+    },
+    {
+      "id": "ux",
+      "title": {
+        "ru": "Пользовательский опыт",
+        "en": "User experience"
+      },
+      "courses": []
+    }
+  ]
+}

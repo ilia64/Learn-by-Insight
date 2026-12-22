@@ -1,0 +1,62 @@
+name: Portal checks and delivery
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check committed content
+        run: node tools/check.mjs --staged
+      - name: Unit tests and lesson simulations
+        run: node --test "tools/*.test.mjs" "context/courses/**/*.test.mjs"
+
+  smoke:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate Compose and start isolated services
+        run: |
+          docker compose -f compose.yaml config --quiet
+          docker compose -f compose.yaml up -d
+      - name: Probe Nginx, Node and SQLite
+        run: |
+          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 --max-time 5 http://127.0.0.1:4180/api/v1/health |
+            jq -e '.ok == true and .schema >= 1'
+          docker compose -f compose.yaml run --rm --no-deps api node /app/backup.mjs
+      - name: Stop disposable stack
+        if: always()
+        run: docker compose -f compose.yaml down --volumes
+      - name: Deliver verified local stack from main
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-stack-${{ github.sha }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            compose.yaml
+            infra/nginx.conf
+            infra/api.mjs
+            infra/backup.mjs

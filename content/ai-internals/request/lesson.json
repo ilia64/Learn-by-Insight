@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "request",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "request.md",
+  "blocks": [
+    "intro",
+    "context",
+    "practice",
+    "summary"
+  ]
+}

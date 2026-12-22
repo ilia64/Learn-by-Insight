@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "softmax",
+  "revision": 2,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "softmax.md",
+  "blocks": [
+    "intro",
+    "calculation",
+    "practice"
+  ]
+}

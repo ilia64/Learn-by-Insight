@@ -1,0 +1,40 @@
+# Local experiments and AI sessions
+/preview/
+/work-packets/
+/.local/
+/context/courses/*/PROGRESS.md
+/context/courses/*/feedback/
+/compose.override.yaml
+# Machine-specific routing for the local lesson preview
+/infra/site.conf
+/compose.*.local.yaml
+.claude/
+.codex/
+.qwen/
+*.local.md
+.agents/*
+!.agents/skills/
+
+# Local config, credentials and data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.db
+*.log
+*.zip
+*.bak
+*.tmp
+
+# Build output and editors
+node_modules/
+dist/
+coverage/
+.cache/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

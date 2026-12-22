@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "game-design",
+  "title": {
+    "ru": "Геймдизайн",
+    "en": "Game design"
+  },
+  "groups": [
+    {
+      "id": "mechanics",
+      "title": {
+        "ru": "Игровые механики",
+        "en": "Game mechanics"
+      },
+      "courses": []
+    },
+    {
+      "id": "balance",
+      "title": {
+        "ru": "Баланс и экономика",
+        "en": "Balance and economy"
+      },
+      "courses": []
+    },
+    {
+      "id": "levels",
+      "title": {
+        "ru": "Дизайн уровней",
+        "en": "Level design"
+      },
+      "courses": []
+    }
+  ]
+}

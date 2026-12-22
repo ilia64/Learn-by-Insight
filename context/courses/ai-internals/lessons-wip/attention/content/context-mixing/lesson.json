@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "context-mixing",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "context-mixing.md",
+  "blocks": [
+    "intro",
+    "mix",
+    "calculation",
+    "practice"
+  ]
+}
