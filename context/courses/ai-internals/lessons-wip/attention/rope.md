@@ -35,7 +35,7 @@ Rotary Position Embedding (RoPE) поворачивает пары коорди�
 
 **Новая задача.** Сдвинь обе позиции на один шаг. Чему теперь равно произведение?
 
-[Открыть опыт 7.11](content/attention-playground/interactive/index.html?experiment=rope)
+[Открыть опыт 7.11](../../labs/attention/index.html?experiment=rope)
 
 ---
 

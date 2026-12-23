@@ -5,7 +5,7 @@ import { registry, checkExperiment, migrations, redirectHtml } from './links/reg
 import { inspect } from './links/external.mjs';
 import { unreachable } from './links/graph.mjs';
 import { scan } from '../site/markdown.mjs';
-import experiments from '../context/courses/ai-internals/lessons-wip/attention/content/attention-playground/interactive/experiments.js';
+import experiments from '../context/courses/ai-internals/labs/attention/experiments.js';
 
 test('Public keys resolve only in a shipped locale and cannot expose WIP', () => {
   const reg = registry(process.cwd());
@@ -19,7 +19,7 @@ test('Public keys resolve only in a shipped locale and cannot expose WIP', () =>
 });
 
 test('Legacy bookmarks and named experiments select the same operation', () => {
-  const ui = readFileSync('context/courses/ai-internals/lessons-wip/attention/content/attention-playground/interactive/ui.js','utf8');
+  const ui = readFileSync('context/courses/ai-internals/labs/attention/ui.js','utf8');
   const ids = [...ui.matchAll(/^  \['([a-z-]+)','/gm)].map(m => m[1]);
   assert.deepEqual(ids.sort(),[...experiments.legacy].sort());
   assert.equal(checkExperiment('?step=2'),'softmax');

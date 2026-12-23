@@ -63,6 +63,10 @@ export function renderCourse({course,href,lab,emit,read,lessonBody,esc,check}) {
       <small>Маршрут курса</small>${items.map((u,j)=>link(from,u.path,`<span>${num(j)}</span> ${esc(u.title)}`,i===j?'current':'')).join('')}</aside>
       <article>${html}<div class="finish"><small>${next?'Дальше по курсу':'Финал курса'}</small><h2>${next?esc(next.title):'Пора исследовать Attention'}</h2>
       <button class="done" hidden aria-pressed="false">Отметить пройденным</button>${link(from,next?.path??lab,next?'Далее →':'В лабораторию →','primary')}<p class="status" role="status"></p></div>
+      <details class="feedback"><summary>Оставить отзыв об уроке</summary>
+      <p>Что получилось сделать самостоятельно? Где пришлось угадывать?</p>
+      <p>Можно ответить автору лично или оставить публичный отзыв на GitHub. Не указывай личные данные.</p>
+      <a href="https://github.com/ilia64/Learn-by-Insight/issues/new?title=${encodeURIComponent('Отзыв об уроке «'+title+'»')}&amp;body=${encodeURIComponent('Урок ai-internals/'+id+'\n\nСамостоятельно получилось…\nЗатруднение возникло…')}">Открыть форму GitHub ↗</a></details>
       ${link(from,items[i-1]?.path??path,i?'← Предыдущий урок':'← Оглавление')}</article></div>`,id);
   }
 }

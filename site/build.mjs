@@ -97,7 +97,7 @@ for (const course of courses) {
 }
 
 // Only these assets from the editorial laboratory are public.
-const source = 'context/courses/ai-internals/lessons-wip/attention/content/attention-playground/interactive/';
+const source = 'context/courses/ai-internals/labs/attention/';
 for (const name of ['style.css','attention.js','experiments.js','ui.js']) emit(lab + '/' + name, read(source + name));
 emit(lab + '/index.html', read(source + 'index.html')
   .replace('<head>','<head><meta name="robots" content="noindex">')

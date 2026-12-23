@@ -42,7 +42,7 @@
 
 **Новая задача.** Какие две пары дадут одинаковые доли — (2, 0), (3, 1) или (3, 0)?
 
-[Открыть опыт 7.2](content/attention-playground/interactive/index.html?experiment=softmax)
+[Открыть опыт 7.2](../../labs/attention/index.html?experiment=softmax)
 
 ---
 

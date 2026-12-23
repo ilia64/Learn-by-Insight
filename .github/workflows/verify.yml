@@ -120,6 +120,11 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@v5
 
+  pages-live:
+    needs: pages-deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -127,5 +132,11 @@ jobs:
         with:
           node-version: '24'
       - name: Check public pages after delivery
-        continue-on-error: true
-        run: node tools/links.mjs live
+        shell: bash
+        run: |
+          for delay in 0 15 45; do
+            sleep "$delay"
+            if node tools/links.mjs live; then exit 0; fi
+          done
+          echo "::error::Public pages are unavailable after three attempts. See the URL report above."
+          exit 1

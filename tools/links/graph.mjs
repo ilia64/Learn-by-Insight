@@ -36,7 +36,7 @@ export function graph(root, registry) {
       else {
         to = file ? posix.normalize(posix.join(posix.dirname(from),decodeURIComponent(file))) : from;
         if (!files.has(to)) throw Error('Missing target');
-        if (to.endsWith('attention-playground/interactive/index.html')) checkExperiment(query);
+        if (to === 'context/courses/ai-internals/labs/attention/index.html') checkExperiment(query);
         if (fragment && docs.has(to) && !docs.get(to).anchors.has(decodeURIComponent(fragment))) throw Error('Missing anchor');
         if (/^context\/courses\/[^/]+\/lessons\//.test(from) && /\/(research|lessons-wip)\//.test(to))
           throw Error('Editorial material in lesson');

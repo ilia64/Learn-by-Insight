@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { readRoutes } from '../content.mjs';
-import experiments from '../../context/courses/ai-internals/lessons-wip/attention/content/attention-playground/interactive/experiments.js';
+import experiments from '../../context/courses/ai-internals/labs/attention/experiments.js';
 
 export function checkExperiment(query) {
   const params = new URLSearchParams(query);
@@ -78,7 +78,7 @@ export function registry(root) {
     assert(pages.has(path) || redirects.has(path), 'Unknown public URL: ' + url);
     if (path === config.lab) checkExperiment(u.search);
     if (u.hash && path === config.lab) {
-      const html = readFileSync(join(root,'context/courses/ai-internals/lessons-wip/attention/content/attention-playground/interactive/index.html'),'utf8');
+      const html = readFileSync(join(root,'context/courses/ai-internals/labs/attention/index.html'),'utf8');
       assert(html.includes('id="' + u.hash.slice(1) + '"'),url);
     } else if (u.hash) {
       const block = decodeURIComponent(u.hash.slice(1));

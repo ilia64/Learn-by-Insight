@@ -41,4 +41,4 @@
 | [7.14. Симулятор Attention](attention-playground.md) | Проследить путь от входа до выхода |
 | [7.15. Проверка расчётов Attention](attention-practice.md) | Самостоятельно восстановить строку и обнаружить ошибку |
 
-[Словарь](../../knowledge/glossary.md) · [Источники](../../knowledge/references.md) · [Открыть симулятор](content/attention-playground/interactive/index.html)
+[Словарь](../../knowledge/glossary.md) · [Источники](../../knowledge/references.md) · [Открыть симулятор](../../labs/attention/index.html)

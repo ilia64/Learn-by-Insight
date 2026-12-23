@@ -30,7 +30,7 @@
 
 **Новая задача.** Что выдаст эта проекция при (4, 4)?
 
-[Открыть опыт 7.13](content/attention-playground/interactive/index.html?experiment=output-projection)
+[Открыть опыт 7.13](../../labs/attention/index.html?experiment=output-projection)
 
 ---
 

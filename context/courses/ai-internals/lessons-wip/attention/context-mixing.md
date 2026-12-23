@@ -40,7 +40,7 @@
 
 **Новая задача.** С теми же долями замени соседа на «полевая». Какая координата теперь больше?
 
-[Открыть опыт 7.1](content/attention-playground/interactive/index.html?experiment=context-mixing)
+[Открыть опыт 7.1](../../labs/attention/index.html?experiment=context-mixing)
 
 ---
 

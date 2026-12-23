@@ -30,7 +30,7 @@
 
 **Новая задача.** Если оба V равны (3, 7), изменится ли результат от выбора строки?
 
-[Открыть опыт 7.7](content/attention-playground/interactive/index.html?experiment=attention-matrix)
+[Открыть опыт 7.7](../../labs/attention/index.html?experiment=attention-matrix)
 
 ---
 

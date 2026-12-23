@@ -30,7 +30,7 @@
 
 **Новая задача.** Переставь V = 2 и V = 8, сохранив доли мест 25% и 75%. Сравни суммы.
 
-[Открыть опыт 7.10](content/attention-playground/interactive/index.html?experiment=positional-encoding)
+[Открыть опыт 7.10](../../labs/attention/index.html?experiment=positional-encoding)
 
 ---
 

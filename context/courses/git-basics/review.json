@@ -4,5 +4,15 @@
     "revision": 1,
     "stage": "wip"
   },
-  "lessons": {}
+  "lessons": {
+    "first-commit": {
+      "stage": "wip"
+    },
+    "changes": {
+      "stage": "wip"
+    },
+    "history": {
+      "stage": "wip"
+    }
+  }
 }
