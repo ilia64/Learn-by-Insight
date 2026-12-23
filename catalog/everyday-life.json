@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "everyday-life",
+  "title": {
+    "ru": "Жизнь и увлечения",
+    "en": "Everyday life"
+  },
+  "groups": [
+    {
+      "id": "celebrations",
+      "title": {
+        "ru": "Праздники",
+        "en": "Celebrations"
+      },
+      "courses": [
+        "christmas-tree-styling"
+      ]
+    }
+  ]
+}

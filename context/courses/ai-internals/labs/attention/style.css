@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ed;color:#173b38;font:17px/1.53 system-ui,sans-serif}
+main{width:min(970px,92%);margin:0 auto;padding:24px 0}
+header,.toolbar,.pair{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #becdc6;padding-bottom:14px}
+h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:32px 0 0}
+h2{font-size:1.14rem;margin:0 0 16px}
+button,select,input{font:inherit;accent-color:#147065}
+button,select{background:white;color:inherit;padding:9px 13px;border:1px solid #8aaba1;border-radius:10px;max-width:100%}
+button,select,summary{cursor:pointer}
+button:hover{background:#e4f4ce}
+:focus-visible{outline:3px solid #bf5b19;outline-offset:3px}
+label{display:block;max-width:100%;margin-bottom:13px;font-weight:600}
+.toolbar label{margin:0}
+input[type=range]{display:block;width:100%;margin:12px 0 16px}
+#prompt{border-left:4px solid #ca672a;padding:3px 14px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+section{min-width:0;background:white;border-radius:18px;padding:clamp(16px,3vw,30px)}
+.results{background:#103e3a;color:#fffef4;font-variant-numeric:tabular-nums}
+.track{background:#456761;border-radius:10px;margin:6px 0 14px;overflow:hidden}
+.track div{height:13px;background:#d7f59c}
+.track:last-child div{background:#9cd8ff}
+#answer{margin-top:22px;border-top:1px solid #6b8a80;padding-top:12px}
+#answer strong{font-size:1.6rem;display:block;color:#dbf4a1}
+#process{margin-top:16px}
+#trace{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+article{padding:14px;border:1px solid #dfe7df;border-radius:12px;overflow-wrap:anywhere}
+article p{margin:6px 0 0;font-size:.94rem}
+table{width:100%;font-size:.92rem;font-variant-numeric:tabular-nums;border-collapse:collapse}
+td,th{text-align:right;border-top:1px solid #dde7e0;padding:5px 3px}
+th:first-child{text-align:left}
+summary{font-weight:bold;color:#116252}
+footer{padding:20px 0;font-size:.88rem}
+@media(max-width:680px){.grid{grid-template-columns:1fr}select{width:100%}.toolbar label{width:100%}}

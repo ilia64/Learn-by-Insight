@@ -1,0 +1,14 @@
+[
+  {
+    "id": "first-commit",
+    "hint": "сравнить git status и git log --oneline."
+  },
+  {
+    "id": "changes",
+    "hint": "какая пара состояний сравнивается?"
+  },
+  {
+    "id": "history",
+    "hint": "отделить выбор коммита от выбора файла."
+  }
+]

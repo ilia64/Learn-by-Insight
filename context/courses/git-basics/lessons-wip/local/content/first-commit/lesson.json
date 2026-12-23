@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "first-commit",
+  "revision": 1,
+  "status": "preview",
+  "sourceLocale": "ru",
+  "sourceFile": "first-commit.md",
+  "blocks": [
+    "intro",
+    "example",
+    "practice"
+  ]
+}
